@@ -498,6 +498,20 @@ body {
 
 .action-row .btn {
   flex: 1;
+  white-space: nowrap;
+  font-size: 0.84rem;
+  padding: 10px 10px;
+}
+
+@media (max-width: 420px) {
+  .action-row {
+    gap: 6px;
+  }
+
+  .action-row .btn {
+    font-size: 0.78rem;
+    padding: 9px 6px;
+  }
 }
 
 .controls-col {
