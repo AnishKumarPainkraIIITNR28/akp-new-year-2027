@@ -1,7 +1,5 @@
 import * as THREE from "three";
 
-// GitHub Pages publish karne ke baad apna URL yahan daalein:
-// Example: const PUBLIC_SITE_URL = "https://akp-dev.github.io/new-year-2027/";
 const PUBLIC_SITE_URL = "https://anishkumarpainkraiiitnr28.github.io/akp-new-year-2027/";
 
 const ALLOWED_OCCASIONS = new Set([
@@ -236,7 +234,7 @@ function startEveryTwoSecCrackers() {
    WELL-FRAMED 3D BOY REMOVING '6' IN 2026 AND PLACING '7' -> 2027
    ============================================================ */
 let threeScene, threeCamera, threeRenderer;
-let boyGroup, legL, legR, armR;
+let boyGroup, boyHead, legL, legR, armR;
 let digit6Mesh, digit7Mesh, held7Mesh;
 let swapAnimStart = null;
 let swapActive = false;
@@ -345,7 +343,6 @@ function initThreeBoyStage() {
   digit6Mesh.position.set(slotX, 0.18, 0);
   threeScene.add(digit6Mesh);
 
-  // '7' uses the exact same golden-yellow palette as '202'
   digit7Mesh = new THREE.Mesh(
     tileGeo,
     new THREE.MeshStandardMaterial({
@@ -369,25 +366,28 @@ function initThreeBoyStage() {
   const pantsMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.65 });
   const hairMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.7 });
 
+  boyHead = new THREE.Group();
+  boyHead.position.set(0, 1.02, 0);
+
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 24, 24), skinMat);
-  head.position.set(0, 1.02, 0);
-  boyGroup.add(head);
+  boyHead.add(head);
 
   const hair = new THREE.Mesh(
     new THREE.SphereGeometry(0.34, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.56),
     hairMat
   );
-  hair.position.set(0, 1.05, -0.02);
+  hair.position.set(0, 0.03, -0.02);
   hair.rotation.x = -0.18;
-  boyGroup.add(hair);
+  boyHead.add(hair);
 
   const eyeGeo = new THREE.SphereGeometry(0.04, 12, 12);
   const eyeMat = new THREE.MeshBasicMaterial({ color: 0x111827 });
   const eyeL = new THREE.Mesh(eyeGeo, eyeMat);
   const eyeR = new THREE.Mesh(eyeGeo, eyeMat);
-  eyeL.position.set(-0.11, 1.04, 0.29);
-  eyeR.position.set(0.11, 1.04, 0.29);
-  boyGroup.add(eyeL, eyeR);
+  eyeL.position.set(-0.11, 0.02, 0.29);
+  eyeR.position.set(0.11, 0.02, 0.29);
+  boyHead.add(eyeL, eyeR);
+  boyGroup.add(boyHead);
 
   const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 0.68, 20), hoodieMat);
   torso.position.set(0, 0.42, 0);
@@ -447,6 +447,7 @@ function triggerThreeSixToSeven() {
 
   const slotX = -0.65 + 0.74 * 3;
   boyGroup.position.set(-2.35, -0.58, 0.35);
+  boyHead.rotation.y = 0;
   armR.rotation.z = 0;
   legL.rotation.x = 0;
   legR.rotation.x = 0;
@@ -531,7 +532,9 @@ function renderThreeFrame(now) {
     }
   } else if (boyGroup) {
     boyGroup.position.x = startX;
-    boyGroup.position.y = -0.58 + Math.sin(t * 2.4) * 0.025;
+    boyGroup.position.y = -0.58 + Math.sin(t * 2.6) * 0.032;
+    armR.rotation.z = Math.sin(t * 4.2) * 0.12;
+    boyHead.rotation.y = Math.sin(t * 2.2) * 0.14;
     digit7Mesh.rotation.y = Math.sin(t * 1.8) * 0.12;
   }
 
@@ -588,6 +591,9 @@ function getBaseSiteUrl() {
 }
 
 function makeShortShareUrl() {
+  const currentMsg = sanitizeText($("inputMessage").value, 220) || QUOTES_2027[lang][0];
+  const isDefaultQuote = currentMsg === QUOTES_2027.en[0] || currentMsg === QUOTES_2027.hi[0];
+
   const payload = {
     f: sanitizeText($("inputFrom").value, 36) || "ANISH KUMAR PAINKRA",
     t: sanitizeText($("inputTo").value, 36) || "SAMEER LAKRA",
@@ -596,9 +602,13 @@ function makeShortShareUrl() {
       : "Happy New Year 2027",
     p: Object.prototype.hasOwnProperty.call(PALETTES, $("inputTheme").value)
       ? $("inputTheme").value
-      : "palette-emerald",
-    m: sanitizeText($("inputMessage").value, 220) || QUOTES_2027[lang][0]
+      : "palette-emerald"
   };
+
+  if (!isDefaultQuote) {
+    payload.m = currentMsg;
+  }
+
   return `${getBaseSiteUrl()}#c=${encodePayload(payload)}`;
 }
 
@@ -607,7 +617,7 @@ function applyCardData(data, showEnvelope = false) {
   const to = sanitizeText(data.t, 36) || "SAMEER LAKRA";
   const occ = ALLOWED_OCCASIONS.has(data.o) ? data.o : "Happy New Year 2027";
   const pal = Object.prototype.hasOwnProperty.call(PALETTES, data.p) ? data.p : "palette-emerald";
-  const msg = sanitizeText(data.m, 220) || QUOTES_2027.en[0];
+  const msg = sanitizeText(data.m, 220) || QUOTES_2027[lang][0];
 
   $("inputFrom").value = from;
   $("inputTo").value = to;
