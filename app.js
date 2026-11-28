@@ -2,7 +2,7 @@ import * as THREE from "three";
 
 // GitHub Pages publish karne ke baad apna URL yahan daalein:
 // Example: const PUBLIC_SITE_URL = "https://akp-dev.github.io/new-year-2027/";
-const PUBLIC_SITE_URL = "";
+const PUBLIC_SITE_URL = "https://anishkumarpainkraiiitnr28.github.io/akp-new-year-2027/";
 
 const ALLOWED_OCCASIONS = new Set([
   "Happy New Year 2027",
