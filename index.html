@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Happy New Year 2027 — AKP Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body class="palette-emerald">
+  <!-- Smooth Ambient Background Names Layer -->
+  <div id="bgNameLayer" class="bg-name-layer" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">AKP</span>
+      <span class="brand-title">2027 Studio</span>
+      <span class="brand-tag">IIIT-NR</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="replayAnimBtn" type="button" class="btn btn-soft sm">↻ Replay 3D 6→7</button>
+      <button id="createNewBtn" type="button" class="btn btn-outline sm hidden">New Card</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left Column: Festive Card Stage -->
+    <section class="preview-col">
+      <div id="envelopeOverlay" class="envelope-overlay hidden">
+        <div class="envelope-card">
+          <span class="mini-tag">2027 SURPRISE CARD</span>
+          <h2 id="envelopeSender" class="glow-name-sm">ANISH KUMAR PAINKRA</h2>
+          <p class="envelope-note">has sent a New Year 2027 greeting.</p>
+          <button id="openCardBtn" type="button" class="btn btn-gold">Open Greeting</button>
+        </div>
+      </div>
+
+      <article id="cardPreview" class="wish-card">
+        <!-- In-Card Crackers & Sparks Layer (Every 2s Inside Card Only) -->
+        <canvas id="cardCrackerCanvas" class="card-cracker-canvas" aria-hidden="true"></canvas>
+
+        <span class="card-ornament top-left"></span>
+        <span class="card-ornament top-right"></span>
+        <span class="card-ornament bottom-left"></span>
+        <span class="card-ornament bottom-right"></span>
+
+        <!-- Upper True 3D Boy Replacing '6' with '7' -->
+        <div class="year-3d-stage" id="year3dStage">
+          <div id="threeBoyMount" class="three-boy-mount" aria-label="3D boy changing 2026 to 2027"></div>
+          <div class="year-3d-caption">
+            <span id="yearLiveReadout" class="year-readout">2026 → 2027</span>
+            <span id="countdownText" class="countdown-label">Counting to 2027</span>
+          </div>
+        </div>
+
+        <div class="photo-ring hidden" id="photoContainer">
+          <img id="cardPhoto" src="" alt="Sender Photo" />
+        </div>
+
+        <div class="recipient-spotlight">
+          <span class="for-caption">FOR</span>
+          <div id="cardTo" class="blown-name to-spotlight">SAMEER LAKRA</div>
+        </div>
+
+        <h1 class="stylized-title" id="cardHeading">Happy New Year 2027</h1>
+        <div class="divider-line"><span>✦ 2027 ✦</span></div>
+
+        <p class="wish-copy" id="cardMessage">
+          May 2027 bring bright mornings, bold breakthroughs, steady health, and joyful celebrations with the people who matter most.
+        </p>
+
+        <div class="card-bottom">
+          <div class="sender-spotlight">
+            <span class="sender-caption">WITH WARM WISHES FROM</span>
+            <strong id="cardFrom" class="blown-name from-spotlight">ANISH KUMAR PAINKRA</strong>
+          </div>
+          <span class="emblem">AKP • 2027</span>
+        </div>
+      </article>
+
+      <div class="action-row">
+        <button id="whatsappBtn" type="button" class="btn btn-gold">WhatsApp</button>
+        <button id="copyLinkBtn" type="button" class="btn btn-outline">Copy Short Link</button>
+        <button id="downloadBtn" type="button" class="btn btn-light">Save HD Card</button>
+      </div>
+      <p id="statusToast" class="toast" aria-live="polite"></p>
+    </section>
+
+    <!-- Right Column: Customization Controls -->
+    <section class="controls-col">
+      <div class="panel-head">
+        <h2>Customize 2027 Card</h2>
+        <span class="hint">Short link • No expiry</span>
+      </div>
+
+      <div class="grid-2">
+        <label class="field">
+          <span>Your Name (From)</span>
+          <input type="text" id="inputFrom" value="ANISH KUMAR PAINKRA" maxlength="36" />
+        </label>
+
+        <label class="field">
+          <span>Friend's Name (To)</span>
+          <input type="text" id="inputTo" value="SAMEER LAKRA" maxlength="36" />
+        </label>
+      </div>
+
+      <div class="grid-2">
+        <label class="field">
+          <span>Title Style</span>
+          <select id="inputOccasion">
+            <option value="Happy New Year 2027" selected>Happy New Year 2027</option>
+            <option value="Cheers to 2027">Cheers to 2027</option>
+            <option value="Welcome 2027">Welcome 2027</option>
+            <option value="Golden 2027">Golden 2027</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Festive Theme</span>
+          <select id="inputTheme">
+            <option value="palette-emerald" selected>Rich Emerald & Gold</option>
+            <option value="palette-crimson">Festive Crimson & Amber</option>
+            <option value="palette-cobalt">Royal Cobalt & Brass</option>
+            <option value="palette-sunset">Warm Terracotta & Gold</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="field">
+        <span>Language & Quotes</span>
+        <div class="lang-toolbar">
+          <button type="button" class="lang-chip active" data-lang="en">English</button>
+          <button type="button" class="lang-chip" data-lang="hi">हिंदी</button>
+          <button type="button" id="shuffleQuoteBtn" class="btn btn-outline sm">Next Quote</button>
+        </div>
+      </div>
+
+      <label class="field">
+        <span>Greeting Message</span>
+        <textarea id="inputMessage" rows="3" maxlength="220"></textarea>
+      </label>
+
+      <div class="grid-2 align-end">
+        <label class="field">
+          <span>Photo / Selfie (Optional)</span>
+          <input type="file" id="inputPhoto" accept="image/*" />
+        </label>
+
+        <button type="button" id="resetBtn" class="btn btn-outline">Reset Card</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>AKP • New Year 2027 Greeting Studio</span>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
